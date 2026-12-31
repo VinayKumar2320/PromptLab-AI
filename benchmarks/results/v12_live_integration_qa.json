@@ -2,7 +2,7 @@
   {
     "browser": "chromium",
     "scenario": "connected_render",
-    "connected_ms": 3362.1,
+    "connected_ms": 2771.6,
     "default_mode": "instant_demo",
     "ollama_hidden_in_public": true,
     "console_errors": [],
@@ -12,7 +12,7 @@
   {
     "browser": "firefox",
     "scenario": "connected_render",
-    "connected_ms": 2990.2,
+    "connected_ms": 2951.3,
     "default_mode": "instant_demo",
     "ollama_hidden_in_public": true,
     "console_errors": [],
@@ -22,7 +22,7 @@
   {
     "browser": "webkit",
     "scenario": "connected_render",
-    "connected_ms": 2308.1,
+    "connected_ms": 2543.4,
     "default_mode": "instant_demo",
     "ollama_hidden_in_public": true,
     "console_errors": [],

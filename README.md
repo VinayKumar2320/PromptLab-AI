@@ -18,15 +18,19 @@
 
 ---
 
-## Product Screenshots
+## Live Demo Walkthrough (`v1.3.0`)
+
+![PromptLab AI v1.3.0 Walkthrough](assets/demo-v13.gif)
+
+## Product Screenshots (`v1.3.0`)
 
 | Landing & Live Preview | Prompt Doctor (Monaco Inline Highlights) |
 |---|---|
-| ![Landing Page](assets/screenshots/01-landing.png) | ![Prompt Doctor](assets/screenshots/03-prompt-doctor.png) |
+| ![Landing Page](assets/screenshots/10-v13-landing.png) | ![Prompt Doctor](assets/screenshots/12-v13-prompt-doctor.png) |
 
-| Connected Dashboard (`API LIVE` + Mode Selector) | Mobile Dashboard (Responsive) |
+| Connected Dashboard (`API LIVE · v1.3.0`) | Mobile Dashboard (Responsive) |
 |---|---|
-| ![Connected Dashboard](assets/screenshots/09-v12-connected-dashboard.png) | ![Mobile Dashboard](assets/screenshots/08-mobile-dashboard.png) |
+| ![Connected Dashboard](assets/screenshots/11-v13-connected-dashboard.png) | ![Mobile Dashboard](assets/screenshots/08-mobile-dashboard.png) |
 
 ---
 
@@ -79,7 +83,8 @@ flowchart TD
 
 - **Backend (`pytest`):** **`36 / 36` passed**, **`86%` total coverage** (`prompt_doctor.py` 93%, `optimizers/engine.py` 92%, `observability/service.py` 92%, `security.py` 91%, `live_optimizer.py` 88%, `evaluators/engine.py` 88%, `reliability/engine.py` 87%, `providers/base.py` 85%, `providers/adapters.py` 81%).
 - **Frontend (`vitest`):** **`9 / 9` passed** (UI + shared Python ↔ TypeScript parity suite).
-- **Cross-Browser Playwright QA:** **Chromium ✓ · Firefox ✓ · WebKit ✓** (connected to Render + offline standalone fallback, `0` console/page errors).
+- **Live Production Verification (`v1.3.0`):** Render health & OpenAPI confirmed `version: "1.3.0"` (`HTTP/2 200`, `130–165 ms` warm); `13/13` live security checks passed (SSRF/metadata/loopback blocking, `403` on custom/Ollama, secret redaction, strict CORS, cross-session isolation, ephemeral key cleanup); `4/4` live Gemini `max_tokens=48` classification passed (`0` empty responses); raw artifacts: [render_live_verification.json](benchmarks/results/render_live_verification.json), [v13_production_verification.json](benchmarks/results/v13_production_verification.json).
+- **Cross-Browser Playwright QA:** **Chromium ✓ · Firefox ✓ · WebKit ✓** (connected to Render `v1.3.0` + offline standalone fallback, `0` console/page errors; [v12_live_integration_qa.json](benchmarks/results/v12_live_integration_qa.json)).
 - **Deterministic Infrastructure Benchmarks:** Prompt Doctor **0.206 ms P50 (Python)** / **0.052 ms P50 (TS)**; 1,000-case evaluation **37.49 ms (Python)** / **10.82 ms (TS)**; Cache hit **0.003 ms P50**.
 
 ---

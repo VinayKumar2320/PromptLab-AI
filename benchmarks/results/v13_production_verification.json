@@ -1,0 +1,106 @@
+{
+  "timestamp_utc": "2026-12-31T22:21:04Z",
+  "backend_url": "https://promptlab-ai-api.onrender.com",
+  "frontend_url": "https://vinaykumar2320.github.io/PromptLab-AI/",
+  "health": {
+    "status_code": 200,
+    "version": "1.3.0",
+    "environment": "production",
+    "ollama_enabled": false,
+    "content_logging_default": false,
+    "security_headers": {
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "geolocation=(), microphone=(), camera=()"
+    }
+  },
+  "security_checks": {
+    "invalid_session_id_400": true,
+    "ssrf_metadata_blocked": true,
+    "ssrf_loopback_blocked": true,
+    "custom_provider_403": true,
+    "ollama_provider_403": true,
+    "playground_base_url_override_ssrf": true,
+    "secret_redacted_in_error": true,
+    "cross_session_prompt_hidden": true,
+    "cross_session_prompt_delete_404": true,
+    "cors_allows_pages": true,
+    "cors_blocks_evil_origin": true,
+    "live_key_isolated_from_beta": true,
+    "ephemeral_key_cleaned": true
+  },
+  "reasoning_budget_live_checks": [
+    {
+      "expected": "billing",
+      "output": "billing",
+      "correct": true,
+      "status": "completed",
+      "requested_max_tokens": 48,
+      "input_tokens": 46,
+      "output_tokens": 1,
+      "retry_count": 0,
+      "latency_ms": 805.1,
+      "metric_provenance": {
+        "response": "live_inference",
+        "tokens": "measured",
+        "latency": "measured",
+        "cost": "estimated"
+      }
+    },
+    {
+      "expected": "technical_support",
+      "output": "technical_support",
+      "correct": true,
+      "status": "completed",
+      "requested_max_tokens": 48,
+      "input_tokens": 46,
+      "output_tokens": 3,
+      "retry_count": 0,
+      "latency_ms": 2628.9,
+      "metric_provenance": {
+        "response": "live_inference",
+        "tokens": "measured",
+        "latency": "measured",
+        "cost": "estimated"
+      }
+    },
+    {
+      "expected": "sales",
+      "output": "sales",
+      "correct": true,
+      "status": "completed",
+      "requested_max_tokens": 48,
+      "input_tokens": 44,
+      "output_tokens": 1,
+      "retry_count": 0,
+      "latency_ms": 614.3,
+      "metric_provenance": {
+        "response": "live_inference",
+        "tokens": "measured",
+        "latency": "measured",
+        "cost": "estimated"
+      }
+    },
+    {
+      "expected": "account",
+      "output": "account",
+      "correct": true,
+      "status": "completed",
+      "requested_max_tokens": 48,
+      "input_tokens": 45,
+      "output_tokens": 1,
+      "retry_count": 0,
+      "latency_ms": 2032.1,
+      "metric_provenance": {
+        "response": "live_inference",
+        "tokens": "measured",
+        "latency": "measured",
+        "cost": "estimated"
+      }
+    }
+  ],
+  "empty_response_count": 0,
+  "adaptive_retry_or_error_count": 0,
+  "reasoning_accuracy": "4/4"
+}
