@@ -119,7 +119,7 @@ export function LandingPage() {
               <div>
                 <h2 className="text-sm font-semibold">Interactive Preview — Live Deterministic Prompt Analysis</h2>
                 <p className="text-xs text-slate-500 dark:text-zinc-400">
-                  Runs directly against the PromptLab AI FastAPI engine with zero external LLM calls.
+                  Runs live via our deterministic engine (browser standalone or optional FastAPI backend) with zero external LLM calls.
                 </p>
               </div>
               <Badge variant="info">No Login Required</Badge>

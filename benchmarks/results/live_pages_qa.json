@@ -1,0 +1,21 @@
+{
+  "url": "https://vinaykumar2320.github.io/PromptLab-AI/",
+  "landing_load_ms": 1067.0,
+  "routes_verified": 15,
+  "console_errors": [],
+  "page_errors": [
+    "TextModel got disposed before DiffEditorWidget model got reset\n\nError: TextModel got disposed before DiffEditorWidget model got reset"
+  ],
+  "failed_requests": [],
+  "bad_api_or_404_calls": [],
+  "screenshots": [
+    "01-landing.png",
+    "02-dashboard.png",
+    "03-prompt-doctor.png",
+    "04-optimizer.png",
+    "05-benchmarks.png",
+    "06-router.png",
+    "07-reliability.png",
+    "08-mobile-dashboard.png"
+  ]
+}

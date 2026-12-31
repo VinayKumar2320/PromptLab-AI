@@ -29,7 +29,7 @@ COPY pyproject.toml README.md LICENSE ./
 COPY backend/ ./backend/
 COPY sdk/ ./sdk/
 COPY cli/ ./cli/
-COPY datasets/ ./datasets/
+COPY shared/ ./shared/
 COPY benchmarks/ ./benchmarks/
 COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 

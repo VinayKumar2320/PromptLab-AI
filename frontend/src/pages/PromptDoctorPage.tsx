@@ -144,6 +144,8 @@ export function PromptDoctorPage() {
                   modified={result.improved_prompt}
                   language="markdown"
                   theme="vs-dark"
+                  keepCurrentOriginalModel
+                  keepCurrentModifiedModel
                   options={{ readOnly: true, minimap: { enabled: false }, fontSize: 13, wordWrap: 'on' }}
                 />
               ) : (

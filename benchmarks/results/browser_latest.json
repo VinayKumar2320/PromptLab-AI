@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-31T21:33:31.334Z",
+  "execution_mode": "typescript_standalone_engine_node_v8",
+  "prompt_doctor": {
+    "iterations": 200,
+    "p50_ms": 0.052,
+    "p95_ms": 0.103,
+    "throughput_ops_per_sec": 12598.4
+  },
+  "evaluation_scaling": [
+    {
+      "case_count": 10,
+      "total_ms": 1.06,
+      "ms_per_case": 0.1057,
+      "throughput_cases_per_sec": 9461.9
+    },
+    {
+      "case_count": 50,
+      "total_ms": 0.9,
+      "ms_per_case": 0.0179,
+      "throughput_cases_per_sec": 55860.7
+    },
+    {
+      "case_count": 100,
+      "total_ms": 1.28,
+      "ms_per_case": 0.0128,
+      "throughput_cases_per_sec": 78331.5
+    },
+    {
+      "case_count": 500,
+      "total_ms": 5.83,
+      "ms_per_case": 0.0117,
+      "throughput_cases_per_sec": 85835.7
+    },
+    {
+      "case_count": 1000,
+      "total_ms": 10.82,
+      "ms_per_case": 0.0108,
+      "throughput_cases_per_sec": 92403.7
+    }
+  ],
+  "router": {
+    "p50_ms": 0.018,
+    "p95_ms": 0.039
+  },
+  "optimizer_beam": {
+    "elapsed_ms": 4.48,
+    "candidates_evaluated": 15,
+    "baseline_obj": 0.8133,
+    "winner_obj": 0.8133,
+    "pareto_count": 6
+  },
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v26.0.0"
+  }
+}

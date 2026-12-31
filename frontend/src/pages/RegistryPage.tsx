@@ -131,6 +131,8 @@ export function RegistryPage() {
                     modified={latest.content}
                     language="markdown"
                     theme="vs-dark"
+                    keepCurrentOriginalModel
+                    keepCurrentModifiedModel
                     options={{ readOnly: true, minimap: { enabled: false }, fontSize: 12, wordWrap: 'on' }}
                   />
                 </div>
