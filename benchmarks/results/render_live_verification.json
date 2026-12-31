@@ -1,0 +1,28 @@
+{
+  "backend_url": "https://promptlab-ai-api.onrender.com",
+  "checks": {
+    "security_flags_and_cors": "PASS",
+    "public_blocks_custom_and_ollama": "PASS",
+    "session_isolation_prompts": "PASS",
+    "async_benchmark_lifecycle": "PASS",
+    "session_isolation_api_keys": "PASS",
+    "render_byok_gemini_playground": "PASS",
+    "render_byok_llm_judge": "PASS",
+    "render_semantic_embeddings": "PASS",
+    "ephemeral_key_deleted": "PASS"
+  },
+  "warm_latencies_ms": {
+    "health": [
+      393.3,
+      132.6,
+      106.4
+    ]
+  },
+  "live_gemini_discovered_count": 40,
+  "live_gemini_model": "gemini-3.5-flash-lite",
+  "live_playground_ms": 2254.6,
+  "live_playground_output": "READY",
+  "live_judge_score": 1.0,
+  "render_semantic_backend": "tfidf_fallback",
+  "render_semantic_similarity": 0.068
+}

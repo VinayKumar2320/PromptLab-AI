@@ -49,3 +49,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build Docker image
         run: docker build -t promptlab-ai:ci .
+
+  backend-live-check:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Verify Render public backend health (non-blocking)
+        run: |
+          curl -fsS -m 60 https://promptlab-ai-api.onrender.com/api/v1/health | grep -q '"status":"ok"'
+          curl -fsS -m 30 https://promptlab-ai-api.onrender.com/api/v1/runtime/status | grep -q '"public_demo_mode":true'

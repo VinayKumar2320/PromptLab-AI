@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "PromptLab AI"
-    app_version: str = "1.1.0"
+    app_version: str = "1.2.0"
     app_env: str = "development"
     debug: bool = False
     public_demo_mode: bool = False

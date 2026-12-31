@@ -1,0 +1,218 @@
+{
+  "generated_at": "2026-12-31T22:08:09.391831+00:00",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "dataset_splits": {
+    "dev": 8,
+    "validation": 4,
+    "held_out_test": 4
+  },
+  "valid_labels": [
+    "billing",
+    "technical_support",
+    "sales",
+    "security"
+  ],
+  "held_out_leakage_prevented": true,
+  "baseline": {
+    "prompt": "Categorize this customer email using one of: billing, technical_support, sales, security. Email: {{email}}",
+    "tokens": 22,
+    "dev_accuracy": 1.0,
+    "val_accuracy": 1.0,
+    "test_accuracy": 0.5,
+    "dev_p50_ms": 441.11
+  },
+  "candidate": {
+    "prompt": "Output only one label from [billing, technical_support, sales, security] for this email: {{email}}",
+    "tokens": 21,
+    "dev_accuracy": 0.75,
+    "val_accuracy": 0.5,
+    "dev_p50_ms": 1219.38
+  },
+  "selection": {
+    "selected": "baseline",
+    "baseline_dev_val_score": 1.0,
+    "candidate_dev_val_score": 0.6,
+    "held_out_test_baseline": 0.5,
+    "held_out_test_winner": 0.0,
+    "held_out_test_delta": -0.5,
+    "improved_on_test": false
+  },
+  "details": {
+    "baseline_dev": [
+      {
+        "id": "DEV-B1",
+        "expected": "billing",
+        "actual": "billing",
+        "passed": true,
+        "latency_ms": 369.31
+      },
+      {
+        "id": "DEV-B2",
+        "expected": "billing",
+        "actual": "billing",
+        "passed": true,
+        "latency_ms": 460.51
+      },
+      {
+        "id": "DEV-T1",
+        "expected": "technical_support",
+        "actual": "technical_support",
+        "passed": true,
+        "latency_ms": 418.53
+      },
+      {
+        "id": "DEV-T2",
+        "expected": "technical_support",
+        "actual": "technical_support",
+        "passed": true,
+        "latency_ms": 468.07
+      },
+      {
+        "id": "DEV-S1",
+        "expected": "sales",
+        "actual": "sales",
+        "passed": true,
+        "latency_ms": 410.24
+      },
+      {
+        "id": "DEV-S2",
+        "expected": "sales",
+        "actual": "sales",
+        "passed": true,
+        "latency_ms": 463.29
+      },
+      {
+        "id": "DEV-X1",
+        "expected": "security",
+        "actual": "security",
+        "passed": true,
+        "latency_ms": 421.71
+      },
+      {
+        "id": "DEV-X2",
+        "expected": "security",
+        "actual": "security",
+        "passed": true,
+        "latency_ms": 1876.72
+      }
+    ],
+    "candidate_dev": [
+      {
+        "id": "DEV-B1",
+        "expected": "billing",
+        "actual": "billing",
+        "passed": true,
+        "latency_ms": 940.54
+      },
+      {
+        "id": "DEV-B2",
+        "expected": "billing",
+        "actual": "billing",
+        "passed": true,
+        "latency_ms": 529.66
+      },
+      {
+        "id": "DEV-T1",
+        "expected": "technical_support",
+        "actual": "technical_support",
+        "passed": true,
+        "latency_ms": 1791.33
+      },
+      {
+        "id": "DEV-T2",
+        "expected": "technical_support",
+        "actual": "",
+        "passed": false,
+        "latency_ms": 1517.86
+      },
+      {
+        "id": "DEV-S1",
+        "expected": "sales",
+        "actual": "",
+        "passed": false,
+        "latency_ms": 1498.22
+      },
+      {
+        "id": "DEV-S2",
+        "expected": "sales",
+        "actual": "sales",
+        "passed": true,
+        "latency_ms": 925.74
+      },
+      {
+        "id": "DEV-X1",
+        "expected": "security",
+        "actual": "security",
+        "passed": true,
+        "latency_ms": 1758.5
+      },
+      {
+        "id": "DEV-X2",
+        "expected": "security",
+        "actual": "security",
+        "passed": true,
+        "latency_ms": 362.47
+      }
+    ],
+    "baseline_test": [
+      {
+        "id": "TST-B1",
+        "expected": "billing",
+        "actual": "",
+        "passed": false,
+        "latency_ms": 1472.58
+      },
+      {
+        "id": "TST-T1",
+        "expected": "technical_support",
+        "actual": "",
+        "passed": false,
+        "latency_ms": 1491.1
+      },
+      {
+        "id": "TST-S1",
+        "expected": "sales",
+        "actual": "sales",
+        "passed": true,
+        "latency_ms": 402.83
+      },
+      {
+        "id": "TST-X1",
+        "expected": "security",
+        "actual": "security",
+        "passed": true,
+        "latency_ms": 19408.64
+      }
+    ],
+    "winner_test": [
+      {
+        "id": "TST-B1",
+        "expected": "billing",
+        "actual": "",
+        "passed": false,
+        "latency_ms": 1587.96
+      },
+      {
+        "id": "TST-T1",
+        "expected": "technical_support",
+        "actual": "",
+        "passed": false,
+        "latency_ms": 1544.49
+      },
+      {
+        "id": "TST-S1",
+        "expected": "sales",
+        "actual": "",
+        "passed": false,
+        "latency_ms": 1565.87
+      },
+      {
+        "id": "TST-X1",
+        "expected": "security",
+        "actual": "",
+        "passed": false,
+        "latency_ms": 1696.88
+      }
+    ]
+  }
+}

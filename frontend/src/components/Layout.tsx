@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import {
   Activity,
@@ -21,7 +21,14 @@ import {
   X,
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { apiFetch, getRuntimeMode, getSessionId } from '../services/api';
+import {
+  apiFetch,
+  BackendStatusSnapshot,
+  getBackendStatus,
+  getSessionId,
+  startBackendDiscovery,
+  subscribeBackendStatus,
+} from '../services/api';
 import { Badge } from './ui';
 
 const NAV_ITEMS = [
@@ -44,6 +51,13 @@ const NAV_ITEMS = [
 export function Layout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
+  const [backendStatus, setBackendStatus] = useState<BackendStatusSnapshot>(() => getBackendStatus());
+
+  useEffect(() => {
+    const unsub = subscribeBackendStatus(setBackendStatus);
+    void startBackendDiscovery();
+    return unsub;
+  }, []);
 
   const settingsQuery = useQuery({
     queryKey: ['settings'],
@@ -59,7 +73,7 @@ export function Layout() {
   };
 
   const mode = settingsQuery.data?.execution_mode || 'instant_demo';
-  const runtimeMode = getRuntimeMode();
+  const showOllama = Boolean(backendStatus.ollamaEnabled);
 
   const handleModeChange = async (nextMode: string) => {
     try {
@@ -72,6 +86,21 @@ export function Layout() {
       // handled gracefully by runtime indicator
     }
   };
+
+  const statusBadgeVariant =
+    backendStatus.state === 'connected'
+      ? 'success'
+      : backendStatus.state === 'waking' || backendStatus.state === 'checking'
+      ? 'warning'
+      : 'demo';
+  const statusLabel =
+    backendStatus.state === 'connected'
+      ? `API LIVE${backendStatus.latencyMs ? ` · ${backendStatus.latencyMs}ms` : ''}`
+      : backendStatus.state === 'waking'
+      ? 'API WAKING UP…'
+      : backendStatus.state === 'checking'
+      ? 'CHECKING API…'
+      : 'STANDALONE DEMO';
 
   const sessionShort = getSessionId().slice(0, 8);
 
@@ -163,17 +192,23 @@ export function Layout() {
                 <option value="instant_demo">Instant Demo (No API Key)</option>
                 <option value="byok_live">Live AI (BYOK Key)</option>
                 <option value="free_tier">Free-Tier AI</option>
-                <option value="local_ollama">Local Ollama</option>
+                {showOllama && <option value="local_ollama">Local Ollama</option>}
               </select>
-              <Badge variant={runtimeMode === 'standalone' ? 'demo' : 'success'}>
-                <span className={`w-1.5 h-1.5 rounded-full ${runtimeMode === 'standalone' ? 'bg-sky-500' : 'bg-emerald-500'}`} />
-                {runtimeMode === 'standalone' ? 'STANDALONE' : runtimeMode === 'local_backend' ? 'LOCAL API' : 'REMOTE API'}
+              <Badge variant={statusBadgeVariant} className="whitespace-nowrap">
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    backendStatus.state === 'connected'
+                      ? 'bg-emerald-500'
+                      : backendStatus.state === 'waking' || backendStatus.state === 'checking'
+                      ? 'bg-amber-500 animate-pulse'
+                      : 'bg-sky-500'
+                  }`}
+                />
+                {statusLabel}
               </Badge>
             </div>
-            <span className="hidden xl:inline text-xs text-slate-500 dark:text-zinc-500">
-              {runtimeMode === 'standalone'
-                ? 'Browser engine active — connect optional backend for live inference'
-                : 'FastAPI backend connected'}
+            <span className="hidden xl:inline text-xs text-slate-500 dark:text-zinc-500 truncate max-w-xs" title={backendStatus.message}>
+              {backendStatus.message}
             </span>
           </div>
 
