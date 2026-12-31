@@ -62,12 +62,17 @@ export function PlaygroundPage() {
 
   const runStream = async () => {
     if (!selected.length) return;
+    const base = getApiBase();
+    if (!base) {
+      setError('SSE streaming requires the optional FastAPI backend. Use "Compare" above for standalone browser preview.');
+      return;
+    }
     setStreaming(true);
     setStreamText('');
     setError('');
     const [provider, model] = selected[0].split('::');
     try {
-      const res = await fetch(`${getApiBase()}/api/v1/playground/execute/stream`, {
+      const res = await fetch(`${base}/api/v1/playground/execute/stream`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-Session-Id': getSessionId() },
         body: JSON.stringify({ provider, model, prompt, system_prompt: systemPrompt, temperature, top_p: topP, max_tokens: maxTokens }),

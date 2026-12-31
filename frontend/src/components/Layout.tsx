@@ -21,7 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { apiFetch, getSessionId } from '../services/api';
+import { apiFetch, getRuntimeMode, getSessionId } from '../services/api';
 import { Badge } from './ui';
 
 const NAV_ITEMS = [
@@ -59,8 +59,9 @@ export function Layout() {
   };
 
   const mode = settingsQuery.data?.execution_mode || 'instant_demo';
+  const runtimeMode = getRuntimeMode();
   const modeLabel: Record<string, string> = {
-    instant_demo: 'INSTANT DEMO',
+    instant_demo: runtimeMode === 'standalone' ? 'STANDALONE DEMO' : 'INSTANT DEMO',
     free_tier: 'FREE TIER',
     byok_live: 'BYOK LIVE',
     local_ollama: 'LOCAL OLLAMA',

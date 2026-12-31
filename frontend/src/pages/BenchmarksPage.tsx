@@ -13,7 +13,7 @@ import {
   ZAxis,
 } from 'recharts';
 import { Download, Play } from 'lucide-react';
-import { apiFetch, getApiBase, getSessionId } from '../services/api';
+import { apiDownloadBlob, apiFetch } from '../services/api';
 import { DatasetSummary, ExperimentSummary } from '../types/api';
 import { Badge, Button, Card, PageHeader } from '../components/ui';
 
@@ -96,10 +96,7 @@ export function BenchmarksPage() {
   };
 
   const exportReport = async (id: string, fmt: string) => {
-    const res = await fetch(`${getApiBase()}/api/v1/experiments/${id}/export?format=${fmt}`, {
-      headers: { 'X-Session-Id': getSessionId() },
-    });
-    const blob = await res.blob();
+    const blob = await apiDownloadBlob(`/api/v1/experiments/${id}/export?format=${fmt}`);
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

@@ -43,7 +43,7 @@ FILLER_PHRASES = [
 ]
 
 CONFLICT_PAIRS = [
-    (r"\bconcise\b|\bbrief\b|\bshort\b", r"\bdetailed\b|\bcomprehensive\b|\bexhaustive\b|\bin-depth\b",
+    (r"\bconcise(?:ly)?\b|\bbrief(?:ly)?\b|\bshort\b", r"\bdetailed\b|\bcomprehensive\b|\bexhaustive\b|\bin-depth\b",
      "Conflicting length directives (requests both brief/concise and detailed/comprehensive output)."),
     (r"\bonly\s+json\b|\bjson\s+only\b", r"\bexplain\s+your\b|\bmarkdown\b|\bbullet\s+points\b",
      "Conflicting format directives (requests JSON-only alongside prose/markdown explanations)."),

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Database, Download, Plus, Upload } from 'lucide-react';
-import { apiFetch, getApiBase, getSessionId } from '../services/api';
+import { apiDownloadBlob, apiFetch } from '../services/api';
 import { DatasetSummary } from '../types/api';
 import { Badge, Button, Card, PageHeader } from '../components/ui';
 
@@ -67,10 +67,7 @@ export function DatasetsPage() {
   };
 
   const downloadExport = async (id: string, fmt: string) => {
-    const res = await fetch(`${getApiBase()}/api/v1/datasets/${id}/export?format=${fmt}`, {
-      headers: { 'X-Session-Id': getSessionId() },
-    });
-    const blob = await res.blob();
+    const blob = await apiDownloadBlob(`/api/v1/datasets/${id}/export?format=${fmt}`);
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
