@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-31T21:25:43.654382+00:00",
+  "execution_mode": "deterministic_local_infrastructure_benchmark",
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "python_version": "3.12.16"
+  },
+  "prompt_doctor": {
+    "iterations": 200,
+    "p50_ms": 0.206,
+    "p95_ms": 0.257,
+    "mean_ms": 0.22,
+    "throughput_ops_per_sec": 4538.1
+  },
+  "evaluation_scaling": [
+    {
+      "case_count": 10,
+      "total_ms": 0.61,
+      "ms_per_case": 0.0614,
+      "throughput_cases_per_sec": 16297.7
+    },
+    {
+      "case_count": 50,
+      "total_ms": 2.0,
+      "ms_per_case": 0.04,
+      "throughput_cases_per_sec": 24991.1
+    },
+    {
+      "case_count": 100,
+      "total_ms": 3.73,
+      "ms_per_case": 0.0373,
+      "throughput_cases_per_sec": 26798.3
+    },
+    {
+      "case_count": 500,
+      "total_ms": 19.03,
+      "ms_per_case": 0.0381,
+      "throughput_cases_per_sec": 26280.1
+    },
+    {
+      "case_count": 1000,
+      "total_ms": 37.49,
+      "ms_per_case": 0.0375,
+      "throughput_cases_per_sec": 26675.6
+    }
+  ],
+  "router_and_cache": {
+    "routing_decision_p50_ms": 0.049,
+    "routing_decision_p95_ms": 0.052,
+    "cache_hit_p50_ms": 0.003,
+    "cache_hit_p95_ms": 0.003
+  },
+  "optimizer_beam": {
+    "elapsed_ms": 8.23,
+    "candidates_evaluated": 15,
+    "baseline_obj": 0.8133,
+    "winner_obj": 0.8133,
+    "pareto_count": 4
+  }
+}

@@ -1,0 +1,23 @@
+# Example PromptLab AI CI evaluation config
+name: email-triage-regression
+thresholds:
+  min_pass_rate: 0.75
+cases:
+  - id: EM-01
+    output: billing
+    expected_output: billing
+    criteria:
+      evaluators: [case_insensitive_match]
+      pass_threshold: 0.9
+  - id: EM-02
+    output: technical_support
+    expected_output: technical_support
+    criteria:
+      evaluators: [case_insensitive_match]
+      pass_threshold: 0.9
+  - id: EM-03
+    output: security
+    expected_output: security
+    criteria:
+      evaluators: [case_insensitive_match]
+      pass_threshold: 0.9
