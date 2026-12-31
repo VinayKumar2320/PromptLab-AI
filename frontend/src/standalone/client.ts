@@ -4,7 +4,7 @@
  */
 import demoData from './demoData.json';
 import { analyzePromptBrowser, estimateTokens } from './promptDoctor';
-import { aggregateStatisticsBrowser, evaluateSingleCaseBrowser } from './evaluators';
+import { aggregateStatisticsBrowser, evaluateSingleCaseBrowser, tfidfCosineSimilarity } from './evaluators';
 import { DatasetCaseLike, optimizePromptBrowser } from './optimizer';
 import { executeRoutingBrowser, simulateRoutingBrowser } from './router';
 import { runReliabilitySuiteBrowser } from './reliability';
@@ -179,10 +179,43 @@ export async function dispatchStandalone<T>(path: string, options: RequestInit =
     return {
       status: 'ok',
       service: 'PromptLab AI (Standalone Browser Runtime)',
-      version: '1.0.0',
+      version: '1.1.0',
       runtime: 'browser_standalone',
       timestamp: new Date().toISOString(),
     } as T;
+  }
+
+  if (cleanPath === '/api/v1/runtime/status') {
+    return {
+      status: 'ok',
+      version: '1.1.0',
+      public_demo_mode: true,
+      ollama_enabled: false,
+      custom_endpoints_enabled: false,
+      content_logging_enabled: false,
+      supported_modes: ['instant_demo'],
+      cold_start_note: 'Running standalone in browser (zero backend cold starts).',
+    } as T;
+  }
+
+  if (cleanPath === '/api/v1/evaluations/semantic' && method === 'POST') {
+    const sim = tfidfCosineSimilarity(String(bodyObj.text_a || ''), String(bodyObj.text_b || ''));
+    return {
+      similarity: Number(sim.toFixed(4)),
+      embedding_backend: 'tfidf_browser_fallback',
+      is_dense_embedding: false,
+      dimensions: null,
+      passed: sim >= 0.45,
+      explanation: 'Zero-download browser TF-IDF cosine similarity. Connect optional FastAPI backend with Ollama nomic-embed-text or a provider key for dense embeddings.',
+    } as T;
+  }
+
+  if (cleanPath === '/api/v1/evaluations/judge' && method === 'POST') {
+    throw new Error('Live LLM-as-judge requires the optional FastAPI backend with a configured provider API key or local Ollama.');
+  }
+
+  if (cleanPath === '/api/v1/prompts/optimize/live' && method === 'POST') {
+    throw new Error('Live LLM-based prompt optimization requires the optional FastAPI backend with a provider API key or local Ollama.');
   }
 
   if (cleanPath === '/api/v1/settings' && method === 'GET') {

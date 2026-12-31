@@ -60,12 +60,17 @@ export function Layout() {
 
   const mode = settingsQuery.data?.execution_mode || 'instant_demo';
   const runtimeMode = getRuntimeMode();
-  const modeLabel: Record<string, string> = {
-    instant_demo: runtimeMode === 'standalone' ? 'STANDALONE DEMO' : 'INSTANT DEMO',
-    free_tier: 'FREE TIER',
-    byok_live: 'BYOK LIVE',
-    local_ollama: 'LOCAL OLLAMA',
-    custom_endpoint: 'CUSTOM ENDPOINT',
+
+  const handleModeChange = async (nextMode: string) => {
+    try {
+      await apiFetch('/api/v1/settings', {
+        method: 'PUT',
+        body: JSON.stringify({ execution_mode: nextMode }),
+      });
+      settingsQuery.refetch();
+    } catch {
+      // handled gracefully by runtime indicator
+    }
   };
 
   const sessionShort = getSessionId().slice(0, 8);
@@ -148,14 +153,27 @@ export function Layout() {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <Badge variant={mode === 'instant_demo' ? 'demo' : 'success'}>
-              <span className={`w-1.5 h-1.5 rounded-full ${mode === 'instant_demo' ? 'bg-sky-500' : 'bg-emerald-500'}`} />
-              {modeLabel[mode] || mode.toUpperCase()}
-            </Badge>
-            <span className="hidden md:inline text-xs text-slate-500 dark:text-zinc-500">
-              {mode === 'instant_demo'
-                ? 'Deterministic analysis & recorded benchmarks active — zero API key required'
-                : 'Live provider mode active'}
+            <div className="flex items-center gap-2">
+              <select
+                value={mode}
+                onChange={(e) => handleModeChange(e.target.value)}
+                aria-label="Execution mode selector"
+                className="rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-900 px-2.5 py-1 text-xs font-medium text-slate-800 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              >
+                <option value="instant_demo">Instant Demo (No API Key)</option>
+                <option value="byok_live">Live AI (BYOK Key)</option>
+                <option value="free_tier">Free-Tier AI</option>
+                <option value="local_ollama">Local Ollama</option>
+              </select>
+              <Badge variant={runtimeMode === 'standalone' ? 'demo' : 'success'}>
+                <span className={`w-1.5 h-1.5 rounded-full ${runtimeMode === 'standalone' ? 'bg-sky-500' : 'bg-emerald-500'}`} />
+                {runtimeMode === 'standalone' ? 'STANDALONE' : runtimeMode === 'local_backend' ? 'LOCAL API' : 'REMOTE API'}
+              </Badge>
+            </div>
+            <span className="hidden xl:inline text-xs text-slate-500 dark:text-zinc-500">
+              {runtimeMode === 'standalone'
+                ? 'Browser engine active — connect optional backend for live inference'
+                : 'FastAPI backend connected'}
             </span>
           </div>
 

@@ -178,10 +178,21 @@ def save_credential(
     payload: SaveCredentialRequest,
     sess: UserSession = Depends(get_or_create_session),
 ) -> dict[str, Any]:
+    settings = get_settings()
     pid = payload.provider.lower()
     if pid not in PROVIDER_REGISTRY or pid == "demo":
         raise HTTPException(status_code=400, detail=f"Invalid provider '{pid}'.")
+    if settings.public_demo_mode and pid in {"custom", "ollama"}:
+        raise HTTPException(
+            status_code=403,
+            detail=f"Provider '{pid}' is disabled in public demo deployments for SSRF and network isolation.",
+        )
     if payload.base_url:
+        if settings.public_demo_mode:
+            raise HTTPException(
+                status_code=403,
+                detail="Custom base URL overrides are disabled on the public backend.",
+            )
         validate_external_url(payload.base_url, allow_ollama_local=(pid in {"ollama", "custom"}))
     credential_vault.set_key(sess.id, pid, payload.api_key, base_url=payload.base_url)
     return {

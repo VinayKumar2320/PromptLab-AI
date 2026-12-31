@@ -14,11 +14,13 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "PromptLab AI"
-    app_version: str = "1.0.0"
+    app_version: str = "1.1.0"
     app_env: str = "development"
     debug: bool = False
+    public_demo_mode: bool = False
     secret_key: str = "dev-insecure-change-in-production"
     cors_origins: str = (
+        "https://vinaykumar2320.github.io,"
         "http://localhost:5173,http://127.0.0.1:5173,"
         "http://localhost:8000,http://127.0.0.1:8000"
     )

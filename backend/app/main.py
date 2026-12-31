@@ -15,6 +15,7 @@ from backend.app.api.eval_exp_routes import router as eval_exp_router
 from backend.app.api.infra_routes import router as infra_router
 from backend.app.api.playground_routes import router as playground_router
 from backend.app.api.prompts_routes import router as prompts_router
+from backend.app.api.v11_routes import router as v11_router
 from backend.app.core.config import get_settings
 from backend.app.core.database import SessionLocal, init_db
 from backend.app.core.security import redact_secrets
@@ -85,6 +86,7 @@ app.include_router(playground_router)
 app.include_router(datasets_router)
 app.include_router(eval_exp_router)
 app.include_router(infra_router)
+app.include_router(v11_router)
 
 # Serve built React SPA when STATIC_DIR is configured (e.g., Docker / single-container deployment)
 static_dir = Path(settings.static_dir) if settings.static_dir else None

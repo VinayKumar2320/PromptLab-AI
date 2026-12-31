@@ -1,0 +1,28 @@
+# Render Free-Tier Blueprint for PromptLab AI FastAPI Backend
+# Cost: $0/month (750 free instance hours/month, 512 MB RAM, sleeps after 15m idle)
+# Note: No credit card required. Connect your GitHub repo on https://dashboard.render.com/blueprints
+services:
+  - type: web
+    name: promptlab-ai-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PUBLIC_DEMO_MODE
+        value: "true"
+      - key: ALLOW_LOCAL_OLLAMA
+        value: "false"
+      - key: SSRF_BLOCK_PRIVATE_IPS
+        value: "true"
+      - key: LOG_CONTENT
+        value: "false"
+      - key: CORS_ORIGINS
+        value: "https://vinaykumar2320.github.io,http://localhost:5173"
+      - key: DATABASE_URL
+        value: "sqlite:////app/data/promptlab.db"
+      - key: RATE_LIMIT_REQUESTS_PER_MINUTE
+        value: "60"

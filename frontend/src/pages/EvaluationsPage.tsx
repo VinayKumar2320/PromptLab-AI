@@ -37,6 +37,8 @@ export function EvaluationsPage() {
   const [contextText, setContextText] = useState('api-gateway recorded high latency of 950ms during spike.');
   const [selectedEvals, setSelectedEvals] = useState<string[]>(['json_valid', 'semantic_similarity', 'context_grounding']);
   const [res, setRes] = useState<EvalResultResponse | null>(null);
+  const [semRes, setSemRes] = useState<{ similarity: number; embedding_backend: string; is_dense_embedding: boolean; explanation: string } | null>(null);
+  const [judgeMsg, setJudgeMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
   const toggleEval = (ev: string) => {
@@ -119,10 +121,53 @@ export function EvaluationsPage() {
           </div>
         </div>
 
-        <Button onClick={runEval} disabled={loading || selectedEvals.length === 0}>
-          <Play className="w-4 h-4" />
-          {loading ? 'Evaluating…' : 'Run Evaluation'}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={runEval} disabled={loading || selectedEvals.length === 0}>
+            <Play className="w-4 h-4" />
+            {loading ? 'Evaluating…' : 'Run Evaluation'}
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={async () => {
+              const s = await apiFetch<{ similarity: number; embedding_backend: string; is_dense_embedding: boolean; explanation: string }>('/api/v1/evaluations/semantic', {
+                method: 'POST',
+                body: JSON.stringify({ text_a: outputText, text_b: expectedText, preferred_backend: 'auto' }),
+              });
+              setSemRes(s);
+            }}
+          >
+            Semantic / Dense Embedding Check
+          </Button>
+          <Button
+            variant="secondary"
+            onClick={async () => {
+              setJudgeMsg('');
+              try {
+                const j = await apiFetch<{ status: string; overall_score?: number; reasoning?: string; error_message?: string; judge_model?: string }>('/api/v1/evaluations/judge', {
+                  method: 'POST',
+                  body: JSON.stringify({ prompt_input: contextText || expectedText, response_text: outputText, expected_output: expectedText, reference_context: contextText }),
+                });
+                setJudgeMsg(j.status === 'completed' ? `LLM Judge (${j.judge_model}): ${((j.overall_score || 0) * 100).toFixed(1)}% — ${j.reasoning}` : `LLM Judge unavailable: ${j.error_message}`);
+              } catch (err) {
+                setJudgeMsg(err instanceof Error ? err.message : 'LLM Judge requires backend + API key.');
+              }
+            }}
+          >
+            Optional LLM-as-Judge
+          </Button>
+        </div>
+        {semRes && (
+          <div className="rounded-lg border border-sky-200 dark:border-sky-500/30 bg-sky-50 dark:bg-sky-500/10 p-3 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span><strong>{semRes.is_dense_embedding ? 'Dense Embedding' : 'TF-IDF Fallback'}</strong> ({semRes.embedding_backend}): {semRes.explanation}</span>
+            <Badge variant={semRes.is_dense_embedding ? 'success' : 'info'}>{(semRes.similarity * 100).toFixed(1)}%</Badge>
+          </div>
+        )}
+        {judgeMsg && (
+          <div className="rounded-lg border border-amber-200 dark:border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 p-3 text-xs text-amber-900 dark:text-amber-200">
+            {judgeMsg}
+            <span className="block mt-1 opacity-80">Note: LLM-as-judge outputs are probabilistic judgments subject to verbosity, position, and self-preference bias — always pair with deterministic checks.</span>
+          </div>
+        )}
       </Card>
 
       {res && (

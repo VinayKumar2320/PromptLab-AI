@@ -1,0 +1,180 @@
+{
+  "generated_at": "2026-12-31T21:51:12.186964+00:00",
+  "environment": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.16"
+  },
+  "gemini_discovered_count": 40,
+  "live_model": "gemini/gemini-3.5-flash-lite",
+  "dense_embeddings_test": {
+    "similarity": 0.7709,
+    "embedding_backend": "ollama/nomic-embed-text",
+    "is_dense_embedding": true,
+    "dimensions": 768,
+    "passed": true,
+    "explanation": "Dense cosine similarity (768-d) via local Ollama model 'nomic-embed-text'."
+  },
+  "classification_benchmark": {
+    "stats": {
+      "count": 5,
+      "mean": 1.0,
+      "median": 1.0,
+      "std_dev": 0.0,
+      "min": 1.0,
+      "max": 1.0,
+      "pass_rate": 1.0,
+      "failure_rate": 0.0,
+      "p50_latency_ms": 1866.76,
+      "p95_latency_ms": 2867.4,
+      "ci_95_low": 1.0,
+      "ci_95_high": 1.0
+    },
+    "input_tokens": 258,
+    "output_tokens": 7,
+    "cases": [
+      {
+        "case_id": "EM-01",
+        "expected": "billing",
+        "output": "billing",
+        "passed": true,
+        "score": 1.0,
+        "latency_ms": 2747.27,
+        "error": null
+      },
+      {
+        "case_id": "EM-02",
+        "expected": "technical_support",
+        "output": "technical_support",
+        "passed": true,
+        "score": 1.0,
+        "latency_ms": 919.18,
+        "error": null
+      },
+      {
+        "case_id": "EM-03",
+        "expected": "security",
+        "output": "security",
+        "passed": true,
+        "score": 1.0,
+        "latency_ms": 349.11,
+        "error": null
+      },
+      {
+        "case_id": "EM-04",
+        "expected": "sales",
+        "output": "sales",
+        "passed": true,
+        "score": 1.0,
+        "latency_ms": 2897.43,
+        "error": null
+      },
+      {
+        "case_id": "EM-05",
+        "expected": "security",
+        "output": "security",
+        "passed": true,
+        "score": 1.0,
+        "latency_ms": 1866.76,
+        "error": null
+      }
+    ]
+  },
+  "json_schema_test": {
+    "passed": true,
+    "score": 1.0,
+    "latency_ms": 486.76,
+    "output": "{\n  \"service\": \"api-gateway\",\n  \"severity\": \"high\",\n  \"latency_ms\": 950\n}",
+    "evaluators": [
+      {
+        "evaluator": "json_valid",
+        "kind": "deterministic",
+        "score": 1.0,
+        "passed": true,
+        "explanation": "Valid JSON output."
+      },
+      {
+        "evaluator": "json_schema",
+        "kind": "deterministic",
+        "score": 1.0,
+        "passed": true,
+        "explanation": "Output satisfies JSON Schema."
+      }
+    ]
+  },
+  "llm_judge_sample": {
+    "status": "completed",
+    "evaluation_kind": "llm_as_judge",
+    "judge_provider": "gemini",
+    "judge_model": "gemini-3.5-flash-lite",
+    "scores": {
+      "instruction_adherence": 1.0,
+      "factual_consistency": 1.0,
+      "relevance": 1.0,
+      "completeness": 1.0,
+      "coherence": 1.0,
+      "hallucination_risk": 1.0
+    },
+    "overall_score": 1.0,
+    "passed": true,
+    "hallucination_detected": false,
+    "reasoning": "The candidate response accurately and concisely summarizes the incident, fully aligning with the reference context without introducing any unsupported claims or violating constraints.",
+    "latency_ms": 599.92,
+    "input_tokens": 362,
+    "output_tokens": 138,
+    "estimated_cost_usd": 0.0,
+    "metric_provenance": {
+      "response": "live_inference",
+      "tokens": "measured",
+      "latency": "measured",
+      "cost": "estimated"
+    },
+    "limitations": "LLM-as-judge scores are probabilistic model judgments, NOT ground-truth objective metrics. Known limitations include verbosity bias (preferring longer answers), position bias in pairwise comparisons, self-preference toward the judge model's own style, and score variance across repeated runs. Combine with deterministic evaluators whenever possible."
+  },
+  "live_optimization": {
+    "status": "completed",
+    "evaluation_provenance": "live_llm_evaluation",
+    "provider": "gemini",
+    "model": "gemini-3.5-flash-lite",
+    "dev_case_count": 3,
+    "test_case_count": 2,
+    "baseline_prompt": "What is this email about? {{email}}",
+    "winner_prompt": "Analyze the email provided below and classify its primary intent into exactly one of these categories: billing, technical_support, security, or general. Output only the category name.\n\nEmail: {{email}}",
+    "baseline_dev_score": 0.0,
+    "winner_dev_score": 1.0,
+    "dev_score_delta": 1.0,
+    "baseline_test_score": 0.0,
+    "winner_test_score": 0.0,
+    "test_score_delta": 0.0,
+    "improved": true,
+    "total_tokens": 1760,
+    "total_cost_usd": 0.0,
+    "history": [
+      {
+        "iteration": 0,
+        "prompt": "What is this email about? {{email}}",
+        "dev_score": 0.0,
+        "dev_pass_rate": 0.0,
+        "token_estimate": 9,
+        "failure_count": 3
+      },
+      {
+        "iteration": 1,
+        "prompt": "Analyze the email provided below and classify its primary intent into exactly one of these categories: billing, technical_support, security, or general. Output only the category name.\n\nEmail: {{email}}",
+        "dev_score": 1.0,
+        "dev_pass_rate": 1.0,
+        "token_estimate": 44,
+        "failure_count": 0
+      },
+      {
+        "iteration": 2,
+        "prompt": "Classify the primary intent of the email below into exactly one of these categories: billing, technical_support, security, or general. Output only the category name in lowercase with no punctuation or extra text.\n\nEmail: {{email}}",
+        "dev_score": 1.0,
+        "dev_pass_rate": 1.0,
+        "token_estimate": 51,
+        "failure_count": 0
+      }
+    ],
+    "selection_rationale": "Candidate improved dev mean score by +1.0000 (held-out test delta: +0.0000)."
+  }
+}
