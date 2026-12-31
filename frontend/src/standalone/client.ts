@@ -179,7 +179,7 @@ export async function dispatchStandalone<T>(path: string, options: RequestInit =
     return {
       status: 'ok',
       service: 'PromptLab AI (Standalone Browser Runtime)',
-      version: '1.2.0',
+      version: '1.3.0',
       runtime: 'browser_standalone',
       timestamp: new Date().toISOString(),
     } as T;

@@ -22,7 +22,7 @@ def test_runtime_status_and_public_demo_guards(client: TestClient):
     r = client.get("/api/v1/runtime/status")
     assert r.status_code == 200
     body = r.json()
-    assert body["version"] == "1.2.0"
+    assert body["version"] == "1.3.0"
     assert "judge_limitations" in body
     assert "cold_start_note" in body
 

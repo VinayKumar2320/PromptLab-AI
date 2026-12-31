@@ -6,8 +6,8 @@
 [![Live API](https://img.shields.io/badge/Public%20API-Render%20Free-10b981?style=flat-square&logo=render)](https://promptlab-ai-api.onrender.com/api/v1/health)
 [![CI](https://github.com/VinayKumar2320/PromptLab-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/VinayKumar2320/PromptLab-AI/actions/workflows/ci.yml)
 [![Deploy Pages](https://github.com/VinayKumar2320/PromptLab-AI/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/VinayKumar2320/PromptLab-AI/actions/workflows/deploy-pages.yml)
-![Coverage](https://img.shields.io/badge/Backend%20Coverage-85%25-10b981?style=flat-square)
-![Release](https://img.shields.io/badge/Release-v1.2.0-violet?style=flat-square)
+![Coverage](https://img.shields.io/badge/Backend%20Coverage-86%25-10b981?style=flat-square)
+![Release](https://img.shields.io/badge/Release-v1.3.0-violet?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 - **Live Frontend (GitHub Pages, \$0/mo):** [https://vinaykumar2320.github.io/PromptLab-AI/](https://vinaykumar2320.github.io/PromptLab-AI/)
@@ -24,9 +24,38 @@
 |---|---|
 | ![Landing Page](assets/screenshots/01-landing.png) | ![Prompt Doctor](assets/screenshots/03-prompt-doctor.png) |
 
-| Prompt Optimizer (Pareto Front) | Mobile Dashboard (Responsive) |
+| Connected Dashboard (`API LIVE` + Mode Selector) | Mobile Dashboard (Responsive) |
 |---|---|
-| ![Prompt Optimizer](assets/screenshots/04-optimizer.png) | ![Mobile Dashboard](assets/screenshots/08-mobile-dashboard.png) |
+| ![Connected Dashboard](assets/screenshots/09-v12-connected-dashboard.png) | ![Mobile Dashboard](assets/screenshots/08-mobile-dashboard.png) |
+
+---
+
+## What's New in v1.3.0 — Reasoning Token Budget Fix & Multi-Model Reliability
+
+- **Reasoning-Model Token Headroom:** `is_reasoning_model()` and `resolve_effective_max_tokens()` automatically allocate `>=256` output tokens for reasoning-enabled models (`gemini-2.5/3.*`, `o1/o3/o4`, `qwen3`, `deepseek-r1`) even when callers request tiny budgets (`max_tokens=48`).
+- **Explicit Failure Classification:** Separates `empty_response`, `truncated` (`MAX_TOKENS` / `length`), `timeout`, and `provider_error` — plus `reasoning_tokens` accounting (`thoughtsTokenCount` / `<think>` stripping).
+- **Bounded Adaptive Retry:** Retries **only** recoverable token-budget truncation/empty output (max 1 adaptive budget doubling up to `2048`). **Never retries incorrect answers.**
+- **Ollama Thinking Control:** `disable_thinking=True` passes `think: false` for fast, deterministic classification (**`283 ms` P50** vs `11,672 ms` thinking mode — **41× faster**).
+- **SSRF Redirect Hardening:** Enforced `follow_redirects=False` on outbound provider HTTP calls and expanded `redact_secrets()` for `x-goog-api-key` / `x-api-key` headers.
+- **Balanced 120-Case Benchmark Suite:** [datasets/benchmark_120.json](datasets/benchmark_120.json) (`6` categories × `20` cases, seeded `60 dev / 30 val / 30 test` splits, MIT license).
+
+---
+
+## Verified Live Multi-Model Benchmark (`v1.3.0`, Before vs. After Fix)
+
+Measured on balanced 12-case email classification slice (`3` per class) from [benchmark_120.json](datasets/benchmark_120.json) requesting `max_tokens=48` (auto-bumped to `256` headroom). Raw artifact: [v13_multimodel_bench.json](benchmarks/results/v13_multimodel_bench.json).
+
+| Metric | `gemini/gemini-3.5-flash-lite` | `ollama/qwen3:8b` (`disable_thinking=True`) |
+|---|---:|---:|
+| **Accuracy** | **100.0% (`12/12`)** | **91.7% (`11/12`)** |
+| **Macro Precision / Recall / F1** | **1.000 / 1.000 / 1.000** | **0.9375 / 0.9167 / 0.9143** |
+| **Empty Response Rate** | **0.0%** *(was 50–100% before fix)* | **0.0%** *(was 100% before fix)* |
+| **Truncation / Error / Retry Rate** | **0.0% / 0.0% / 0.0%** | **0.0% / 0.0% / 0.0%** |
+| **P50 / P95 Latency** | **501.64 ms / 851.06 ms** | **283.31 ms / 7,686.16 ms** *(1 cold load)* |
+| **Input / Output Tokens** | `631` / `18` | `798` / `27` |
+| **Estimated Cost** | **\$0.00** (free tier) | **\$0.00** (local M1 Pro 16 GB) |
+
+*Limitations: Groq and OpenRouter API keys were not configured in this environment and were not fabricated. 12-case slice was chosen to stay cleanly inside Gemini free-tier RPM quotas.*
 
 ---
 
@@ -36,83 +65,38 @@
 flowchart TD
     V["Visitor Browser (No Login / No API Key Required)"]
     V --> GH["GitHub Pages Frontend (React + TS + Monaco + Recharts, HashRouter)"]
-    GH -->|Default immediate boot| BR["Standalone Browser Engine (TS + IndexedDB)"]
+    GH -->|Instant default boot| BR["Standalone Browser Engine (TS + IndexedDB)"]
     GH -.->|Non-blocking auto-discovery & fallback| R["Render Free FastAPI API (HTTPS, 512 MB RAM)"]
-    R --> SEC["PUBLIC_DEMO_MODE=true · Strict CORS · SSRF Guard · Ephemeral Keys"]
+    R --> SEC["PUBLIC_DEMO_MODE=true · Strict CORS · SSRF + No-Redirect · Ephemeral Keys"]
     SEC --> ENG["Doctor | Optimizer | Live Opt | Eval | LLM Judge | Embeddings | Router | Reliability"]
-    ENG --> PROV["Gemini · OpenAI · Anthropic · Groq · Grok · OpenRouter · Mistral · HF"]
+    ENG --> PROV["Reasoning-Aware Adapters: Gemini · OpenAI · Anthropic · Groq · Grok · OpenRouter · Mistral · HF"]
     R --> DB["SQLite WAL (Ephemeral) + Redacted Traces (LOG_CONTENT=false)"]
 ```
 
-- **Instant Demo** remains the default mode even when Render is online.
-- **Cold-start resilience:** If Render is asleep (~50–60s free-tier wake), the header displays `API WAKING UP…` with bounded retries (`6s`, `20s`, `30s`) while the standalone browser demo stays 100% responsive.
-- **Local Ollama** is strictly disabled on the public Render backend (`ALLOW_LOCAL_OLLAMA=false`, HTTP `403`) and available only in local deployments (`make dev`).
+---
+
+## Verified Test Coverage & CI
+
+- **Backend (`pytest`):** **`36 / 36` passed**, **`86%` total coverage** (`prompt_doctor.py` 93%, `optimizers/engine.py` 92%, `observability/service.py` 92%, `security.py` 91%, `live_optimizer.py` 88%, `evaluators/engine.py` 88%, `reliability/engine.py` 87%, `providers/base.py` 85%, `providers/adapters.py` 81%).
+- **Frontend (`vitest`):** **`9 / 9` passed** (UI + shared Python ↔ TypeScript parity suite).
+- **Cross-Browser Playwright QA:** **Chromium ✓ · Firefox ✓ · WebKit ✓** (connected to Render + offline standalone fallback, `0` console/page errors).
+- **Deterministic Infrastructure Benchmarks:** Prompt Doctor **0.206 ms P50 (Python)** / **0.052 ms P50 (TS)**; 1,000-case evaluation **37.49 ms (Python)** / **10.82 ms (TS)**; Cache hit **0.003 ms P50**.
 
 ---
 
-## Live Production Verification (v1.2.0)
-
-| Check on `https://promptlab-ai-api.onrender.com` | Result |
-|---|---|
-| Health endpoint (`/api/v1/health`) | **HTTP 200 JSON** — warm latencies `393.3 ms`, `132.6 ms`, `106.4 ms` |
-| Runtime flags (`/api/v1/runtime/status`) | **PASS** — `public_demo_mode=true`, `ollama_enabled=false`, `custom_endpoints_enabled=false`, `content_logging_enabled=false` |
-| Strict CORS (`Origin: https://vinaykumar2320.github.io`) | **PASS** — exact origin echoed |
-| Public block on `custom`, `ollama`, arbitrary `base_url` | **PASS** — HTTP `403` enforced |
-| Concurrent session isolation (prompts & BYOK API keys) | **PASS** — zero cross-session leaks |
-| Async experiment lifecycle (`202` → `completed`) | **PASS** |
-| Dynamic Gemini discovery through Render | **PASS** — `40` live models discovered (`gemini-3.5-flash-lite`) |
-| Live BYOK Gemini Playground & LLM-as-Judge through Render | **PASS** — `"READY"` (`2,254.6 ms`), Judge **`1.0`** |
-| Ephemeral key deletion | **PASS** — `0` keys remaining after test |
-
-Artifact: [render_live_verification.json](benchmarks/results/render_live_verification.json).
-
----
-
-## Balanced Live Optimization Experiment (`16` Cases: `8 dev / 4 val / 4 test`)
-
-Measured live on **`gemini/gemini-3.5-flash-lite`** across all 4 balanced labels (`billing`, `technical_support`, `sales`, `security`), with **zero held-out leakage** during candidate generation and selection strictly on dev + validation. Raw artifact: [balanced_live_opt_v12.json](benchmarks/results/balanced_live_opt_v12.json).
-
-| Variant | Dev (`8`) | Val (`4`) | Selection Score (`0.4*dev + 0.6*val`) | Held-Out Test (`4`) | Outcome |
-|---|---:|---:|---:|---:|---|
-| **Baseline** (`22` tok) | **`1.00`** (`8/8`, P50 `441 ms`) | **`1.00`** (`4/4`) | **`1.00`** | **`0.50`** (`2/4`) | **Retained** |
-| **LLM Candidate** (`21` tok) | `0.75` (`6/8`, P50 `1,219 ms`) | `0.50` (`2/4`) | `0.60` | `0.00` (`0/4`, repeated call) | **Rejected** |
-
-> **Key Engineering Insight:** First, selection strictly on dev + validation correctly rejected an inferior LLM rewrite (`0.60` vs `1.00`) instead of blindly deploying it. Second, on reasoning-enabled models (`gemini-3.5-flash-lite`, `qwen3:8b`), tight `max_tokens=48` caps caused silent empty strings when internal thinking consumed the budget — highlighting why production evaluators must detect `output=""` and allocate headroom for reasoning tokens.
-
-Prior live v1.1.0 measurements ([live_llm_v11.json](benchmarks/results/live_llm_v11.json)):
-- `gemini/gemini-3.5-flash-lite` classification: **5/5 (`100%`)**, P50 `1,866.76 ms`, JSON Schema **PASS (`1.0`)**, LLM-as-Judge **`1.0`**.
-- Local Ollama `nomic-embed-text`: **`0.7709` dense cosine similarity (`768-d`)**.
-
----
-
-## Feature Availability Matrix
-
-| Feature | GitHub Pages (Standalone) | Public Render Backend (`PUBLIC_DEMO_MODE`) | Local Full-Stack (`make dev`) |
-|---|---|---|---|
-| Prompt Doctor (16 rules + Monaco highlights) | Live in browser | Live on backend | Live on backend |
-| Prompt Optimizer (greedy/beam/evo + Pareto) | Live heuristic proxy | Live proxy + BYOK live opt | Live proxy + BYOK + Ollama |
-| Evaluation Engine (Det + TF-IDF cosine) | Live in browser | Live + optional LLM judge | Live + dense Ollama + judge |
-| Datasets (10 MIT datasets, CSV/JSON/JSONL) | Live (IndexedDB) | Live (SQLite WAL) | Live (SQLite WAL) |
-| Benchmarks & CSV/JSON/HTML export | Recorded + live calc | Recorded + async runner | Recorded + async runner |
-| Model Router (6 strategies, cache, PII) | Simulated + cache | Live gateway | Live gateway |
-| Reliability Lab (13 AgentGuard checks) | Live sandbox | Live sandbox | Live sandbox |
-| Live BYOK keys (Gemini/OpenAI/Anthropic/Groq/etc.) | Uses auto-connected Render | Ephemeral session memory | Ephemeral session memory |
-| Arbitrary custom endpoints / Local Ollama | Disabled | **Disabled (`HTTP 403`)** | **Enabled** |
-
----
-
-## Local Development & CLI
+## Reproducible Commands
 
 ```bash
-make setup && make dev     # Backend :8000 + Frontend :5173 (local Ollama enabled)
-docker compose up --build  # Single-container production build
-promptlab evaluate --config examples/promptlab.yaml
+# Local full-stack (zero API keys needed)
+make setup && make dev
+
+# Generate 120-case benchmark dataset & run suites
+python scripts/generate_benchmark_120.py
+make test
+make benchmark
+python scripts/run_v13_benchmarks.py    # Live Gemini / local Ollama
 ```
 
-## Security & Privacy
+## Security & License
 
-See [docs/security/THREAT_MODEL.md](docs/security/THREAT_MODEL.md). Zero secrets are committed or exposed in `VITE_*` variables. Content logging is OFF by default (`LOG_CONTENT=false`).
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+See [docs/security/THREAT_MODEL.md](docs/security/THREAT_MODEL.md). Zero secrets committed or bundled in `VITE_*` variables. MIT License — see [LICENSE](LICENSE).

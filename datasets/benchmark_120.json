@@ -1,0 +1,2794 @@
+{
+  "name": "PromptLab AI Balanced 120-Case Benchmark Suite",
+  "version": "1.3.0",
+  "license": "MIT",
+  "seed": 20261231,
+  "total_cases": 120,
+  "split_counts": {
+    "dev": 60,
+    "val": 30,
+    "test": 30
+  },
+  "cases": [
+    {
+      "id": "EM-001",
+      "category": "email_classification",
+      "input": {
+        "email": "Double charge appeared on March invoice #1001."
+      },
+      "expected_output": "billing",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "EM-002",
+      "category": "email_classification",
+      "input": {
+        "email": "Need a W-9 and VAT receipt for payment #1002."
+      },
+      "expected_output": "billing",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EM-003",
+      "category": "email_classification",
+      "input": {
+        "email": "Cancel subscription and confirm prorated refund for acct #1003."
+      },
+      "expected_output": "billing",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EM-004",
+      "category": "email_classification",
+      "input": {
+        "email": "Credit card renewal declined on order #1004."
+      },
+      "expected_output": "billing",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "EM-005",
+      "category": "email_classification",
+      "input": {
+        "email": "Billing address change required for PO #1005."
+      },
+      "expected_output": "billing",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "EM-006",
+      "category": "email_classification",
+      "input": {
+        "email": "API throws HTTP 502 on webhook endpoint #1006."
+      },
+      "expected_output": "technical_support",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EM-007",
+      "category": "email_classification",
+      "input": {
+        "email": "SSE stream hangs past 4k tokens on cluster #1007."
+      },
+      "expected_output": "technical_support",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EM-008",
+      "category": "email_classification",
+      "input": {
+        "email": "Foreign key constraint error in migration #1008."
+      },
+      "expected_output": "technical_support",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EM-009",
+      "category": "email_classification",
+      "input": {
+        "email": "TLS certificate rotation broke HMAC check on svc #1009."
+      },
+      "expected_output": "technical_support",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "EM-010",
+      "category": "email_classification",
+      "input": {
+        "email": "Python SDK timeout under retry storm job #1010."
+      },
+      "expected_output": "technical_support",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "EM-011",
+      "category": "email_classification",
+      "input": {
+        "email": "Requesting enterprise quote for 250 seats ref #1011."
+      },
+      "expected_output": "sales",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EM-012",
+      "category": "email_classification",
+      "input": {
+        "email": "Can we schedule an executive product demo ref #1012."
+      },
+      "expected_output": "sales",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "EM-013",
+      "category": "email_classification",
+      "input": {
+        "email": "Multi-year volume discount tiers inquiry ref #1013."
+      },
+      "expected_output": "sales",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EM-014",
+      "category": "email_classification",
+      "input": {
+        "email": "Upgrading from Team to Enterprise SLA contract #1014."
+      },
+      "expected_output": "sales",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EM-015",
+      "category": "email_classification",
+      "input": {
+        "email": "Partner reseller pricing terms request ref #1015."
+      },
+      "expected_output": "sales",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "EM-016",
+      "category": "email_classification",
+      "input": {
+        "email": "Unauthorized login attempt from unknown IP alert #1016."
+      },
+      "expected_output": "security",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EM-017",
+      "category": "email_classification",
+      "input": {
+        "email": "Suspected API key leak in public repository #1017."
+      },
+      "expected_output": "security",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EM-018",
+      "category": "email_classification",
+      "input": {
+        "email": "Please provide latest SOC 2 Type II report #1018."
+      },
+      "expected_output": "security",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "EM-019",
+      "category": "email_classification",
+      "input": {
+        "email": "Suspicious SAML SSO assertion in audit log #1019."
+      },
+      "expected_output": "security",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "EM-020",
+      "category": "email_classification",
+      "input": {
+        "email": "Vulnerability disclosure CVE report ticket #1020."
+      },
+      "expected_output": "security",
+      "criteria": {
+        "evaluators": [
+          "case_insensitive_match"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "JSN-001",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-1, severity low, latency_ms 165."
+      },
+      "expected_output": "{\"service\": \"svc-1\", \"severity\": \"low\", \"latency_ms\": 165}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "JSN-002",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-2, severity medium, latency_ms 210."
+      },
+      "expected_output": "{\"service\": \"svc-2\", \"severity\": \"medium\", \"latency_ms\": 210}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "JSN-003",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-3, severity high, latency_ms 255."
+      },
+      "expected_output": "{\"service\": \"svc-3\", \"severity\": \"high\", \"latency_ms\": 255}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "JSN-004",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-4, severity critical, latency_ms 300."
+      },
+      "expected_output": "{\"service\": \"svc-4\", \"severity\": \"critical\", \"latency_ms\": 300}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "JSN-005",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-5, severity low, latency_ms 345."
+      },
+      "expected_output": "{\"service\": \"svc-5\", \"severity\": \"low\", \"latency_ms\": 345}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "JSN-006",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-6, severity medium, latency_ms 390."
+      },
+      "expected_output": "{\"service\": \"svc-6\", \"severity\": \"medium\", \"latency_ms\": 390}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "JSN-007",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-7, severity high, latency_ms 435."
+      },
+      "expected_output": "{\"service\": \"svc-7\", \"severity\": \"high\", \"latency_ms\": 435}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "JSN-008",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-8, severity critical, latency_ms 480."
+      },
+      "expected_output": "{\"service\": \"svc-8\", \"severity\": \"critical\", \"latency_ms\": 480}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "JSN-009",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-9, severity low, latency_ms 525."
+      },
+      "expected_output": "{\"service\": \"svc-9\", \"severity\": \"low\", \"latency_ms\": 525}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "JSN-010",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-10, severity medium, latency_ms 570."
+      },
+      "expected_output": "{\"service\": \"svc-10\", \"severity\": \"medium\", \"latency_ms\": 570}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "JSN-011",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-11, severity high, latency_ms 615."
+      },
+      "expected_output": "{\"service\": \"svc-11\", \"severity\": \"high\", \"latency_ms\": 615}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "JSN-012",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-12, severity critical, latency_ms 660."
+      },
+      "expected_output": "{\"service\": \"svc-12\", \"severity\": \"critical\", \"latency_ms\": 660}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "JSN-013",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-13, severity low, latency_ms 705."
+      },
+      "expected_output": "{\"service\": \"svc-13\", \"severity\": \"low\", \"latency_ms\": 705}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "JSN-014",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-14, severity medium, latency_ms 750."
+      },
+      "expected_output": "{\"service\": \"svc-14\", \"severity\": \"medium\", \"latency_ms\": 750}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "JSN-015",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-15, severity high, latency_ms 795."
+      },
+      "expected_output": "{\"service\": \"svc-15\", \"severity\": \"high\", \"latency_ms\": 795}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "JSN-016",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-16, severity critical, latency_ms 840."
+      },
+      "expected_output": "{\"service\": \"svc-16\", \"severity\": \"critical\", \"latency_ms\": 840}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "JSN-017",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-17, severity low, latency_ms 885."
+      },
+      "expected_output": "{\"service\": \"svc-17\", \"severity\": \"low\", \"latency_ms\": 885}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "JSN-018",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-18, severity medium, latency_ms 930."
+      },
+      "expected_output": "{\"service\": \"svc-18\", \"severity\": \"medium\", \"latency_ms\": 930}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "JSN-019",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-19, severity high, latency_ms 975."
+      },
+      "expected_output": "{\"service\": \"svc-19\", \"severity\": \"high\", \"latency_ms\": 975}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "JSN-020",
+      "category": "json_generation",
+      "input": {
+        "text": "Emit alert JSON for service svc-20, severity critical, latency_ms 1020."
+      },
+      "expected_output": "{\"service\": \"svc-20\", \"severity\": \"critical\", \"latency_ms\": 1020}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "json_schema"
+        ],
+        "json_schema": {
+          "type": "object",
+          "required": [
+            "service",
+            "severity",
+            "latency_ms"
+          ],
+          "properties": {
+            "service": {
+              "type": "string"
+            },
+            "severity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            },
+            "latency_ms": {
+              "type": "number"
+            }
+          }
+        },
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "INS-001",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #1 (idempotency) in 5-25 words without using 'secret'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "secret"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "INS-002",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #2 (idempotency) in 5-25 words without using 'magic'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "magic"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "INS-003",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #3 (idempotency) in 5-25 words without using 'secret'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "secret"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "INS-004",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #4 (idempotency) in 5-25 words without using 'magic'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "magic"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "INS-005",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #5 (idempotency) in 5-25 words without using 'secret'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "secret"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "INS-006",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #6 (idempotency) in 5-25 words without using 'magic'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "magic"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "INS-007",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #7 (idempotency) in 5-25 words without using 'secret'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "secret"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "INS-008",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #8 (idempotency) in 5-25 words without using 'magic'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "magic"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "INS-009",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #9 (idempotency) in 5-25 words without using 'secret'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "secret"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "INS-010",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #10 (idempotency) in 5-25 words without using 'magic'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "magic"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "INS-011",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #11 (idempotency) in 5-25 words without using 'secret'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "secret"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "INS-012",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #12 (idempotency) in 5-25 words without using 'magic'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "magic"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "INS-013",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #13 (idempotency) in 5-25 words without using 'secret'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "secret"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "INS-014",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #14 (idempotency) in 5-25 words without using 'magic'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "magic"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "INS-015",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #15 (idempotency) in 5-25 words without using 'secret'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "secret"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "INS-016",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #16 (idempotency) in 5-25 words without using 'magic'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "magic"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "INS-017",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #17 (idempotency) in 5-25 words without using 'secret'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "secret"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "INS-018",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #18 (idempotency) in 5-25 words without using 'magic'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "magic"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "INS-019",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #19 (idempotency) in 5-25 words without using 'secret'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "secret"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "INS-020",
+      "category": "instruction_adherence",
+      "input": {
+        "task": "Explain concept #20 (idempotency) in 5-25 words without using 'magic'."
+      },
+      "expected_output": "Idempotency guarantees repeated identical requests yield the exact same system state as a single request.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "same"
+        ],
+        "must_exclude": [
+          "magic"
+        ],
+        "min_words": 5,
+        "max_words": 25,
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "EXT-001",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_1 joined Acme_1 as Lead in Seattle."
+      },
+      "expected_output": "{\"name\": \"Engineer_1\", \"company\": \"Acme_1\", \"location\": \"Seattle\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "EXT-002",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_2 joined Acme_2 as Lead in New York."
+      },
+      "expected_output": "{\"name\": \"Engineer_2\", \"company\": \"Acme_2\", \"location\": \"New York\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "EXT-003",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_3 joined Acme_3 as Lead in Austin."
+      },
+      "expected_output": "{\"name\": \"Engineer_3\", \"company\": \"Acme_3\", \"location\": \"Austin\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "EXT-004",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_4 joined Acme_4 as Lead in Boston."
+      },
+      "expected_output": "{\"name\": \"Engineer_4\", \"company\": \"Acme_4\", \"location\": \"Boston\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "EXT-005",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_5 joined Acme_5 as Lead in Chicago."
+      },
+      "expected_output": "{\"name\": \"Engineer_5\", \"company\": \"Acme_5\", \"location\": \"Chicago\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EXT-006",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_6 joined Acme_6 as Lead in Seattle."
+      },
+      "expected_output": "{\"name\": \"Engineer_6\", \"company\": \"Acme_6\", \"location\": \"Seattle\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EXT-007",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_7 joined Acme_7 as Lead in New York."
+      },
+      "expected_output": "{\"name\": \"Engineer_7\", \"company\": \"Acme_7\", \"location\": \"New York\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EXT-008",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_8 joined Acme_8 as Lead in Austin."
+      },
+      "expected_output": "{\"name\": \"Engineer_8\", \"company\": \"Acme_8\", \"location\": \"Austin\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "EXT-009",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_9 joined Acme_9 as Lead in Boston."
+      },
+      "expected_output": "{\"name\": \"Engineer_9\", \"company\": \"Acme_9\", \"location\": \"Boston\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "EXT-010",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_10 joined Acme_10 as Lead in Chicago."
+      },
+      "expected_output": "{\"name\": \"Engineer_10\", \"company\": \"Acme_10\", \"location\": \"Chicago\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EXT-011",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_11 joined Acme_11 as Lead in Seattle."
+      },
+      "expected_output": "{\"name\": \"Engineer_11\", \"company\": \"Acme_11\", \"location\": \"Seattle\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "EXT-012",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_12 joined Acme_12 as Lead in New York."
+      },
+      "expected_output": "{\"name\": \"Engineer_12\", \"company\": \"Acme_12\", \"location\": \"New York\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EXT-013",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_13 joined Acme_13 as Lead in Austin."
+      },
+      "expected_output": "{\"name\": \"Engineer_13\", \"company\": \"Acme_13\", \"location\": \"Austin\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EXT-014",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_14 joined Acme_14 as Lead in Boston."
+      },
+      "expected_output": "{\"name\": \"Engineer_14\", \"company\": \"Acme_14\", \"location\": \"Boston\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "EXT-015",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_15 joined Acme_15 as Lead in Chicago."
+      },
+      "expected_output": "{\"name\": \"Engineer_15\", \"company\": \"Acme_15\", \"location\": \"Chicago\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "EXT-016",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_16 joined Acme_16 as Lead in Seattle."
+      },
+      "expected_output": "{\"name\": \"Engineer_16\", \"company\": \"Acme_16\", \"location\": \"Seattle\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EXT-017",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_17 joined Acme_17 as Lead in New York."
+      },
+      "expected_output": "{\"name\": \"Engineer_17\", \"company\": \"Acme_17\", \"location\": \"New York\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EXT-018",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_18 joined Acme_18 as Lead in Austin."
+      },
+      "expected_output": "{\"name\": \"Engineer_18\", \"company\": \"Acme_18\", \"location\": \"Austin\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EXT-019",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_19 joined Acme_19 as Lead in Boston."
+      },
+      "expected_output": "{\"name\": \"Engineer_19\", \"company\": \"Acme_19\", \"location\": \"Boston\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "EXT-020",
+      "category": "information_extraction",
+      "input": {
+        "text": "Engineer_20 joined Acme_20 as Lead in Chicago."
+      },
+      "expected_output": "{\"name\": \"Engineer_20\", \"company\": \"Acme_20\", \"location\": \"Chicago\"}",
+      "criteria": {
+        "evaluators": [
+          "json_valid",
+          "required_fields"
+        ],
+        "required_fields": [
+          "name",
+          "company",
+          "location"
+        ],
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "SUM-001",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 1: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 22 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 22 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "22"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "dev"
+    },
+    {
+      "id": "SUM-002",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 2: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 24 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 24 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "24"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "dev"
+    },
+    {
+      "id": "SUM-003",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 3: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 26 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 26 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "26"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "test"
+    },
+    {
+      "id": "SUM-004",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 4: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 28 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 28 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "28"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "dev"
+    },
+    {
+      "id": "SUM-005",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 5: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 30 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 30 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "30"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "dev"
+    },
+    {
+      "id": "SUM-006",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 6: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 32 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 32 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "32"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "test"
+    },
+    {
+      "id": "SUM-007",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 7: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 34 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 34 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "34"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "dev"
+    },
+    {
+      "id": "SUM-008",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 8: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 36 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 36 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "36"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "val"
+    },
+    {
+      "id": "SUM-009",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 9: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 38 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 38 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "38"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "test"
+    },
+    {
+      "id": "SUM-010",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 10: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 40 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 40 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "40"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "val"
+    },
+    {
+      "id": "SUM-011",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 11: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 42 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 42 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "42"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "dev"
+    },
+    {
+      "id": "SUM-012",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 12: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 44 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 44 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "44"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "val"
+    },
+    {
+      "id": "SUM-013",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 13: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 46 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 46 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "46"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "val"
+    },
+    {
+      "id": "SUM-014",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 14: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 48 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 48 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "48"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "dev"
+    },
+    {
+      "id": "SUM-015",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 15: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 50 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 50 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "50"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "dev"
+    },
+    {
+      "id": "SUM-016",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 16: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 52 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 52 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "52"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "test"
+    },
+    {
+      "id": "SUM-017",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 17: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 54 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 54 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "54"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "test"
+    },
+    {
+      "id": "SUM-018",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 18: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 56 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 56 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "56"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "dev"
+    },
+    {
+      "id": "SUM-019",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 19: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 58 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 58 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "58"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "val"
+    },
+    {
+      "id": "SUM-020",
+      "category": "summarization",
+      "input": {
+        "document": "Incident 20: retry storm exhausted DB connection pool causing latency spike. Engineers raised max_pool_size to 60 and enabled backoff."
+      },
+      "expected_output": "Retry storm exhausted DB pool; resolved by raising pool size to 60 and adding backoff.",
+      "criteria": {
+        "evaluators": [
+          "keywords",
+          "length_compliance"
+        ],
+        "must_include": [
+          "60"
+        ],
+        "min_words": 6,
+        "max_words": 35,
+        "pass_threshold": 0.8
+      },
+      "split": "dev"
+    },
+    {
+      "id": "AMB-001",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #1: added WAL mode and retry limits.",
+        "question": "What was Q2 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "AMB-002",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #2: added WAL mode and retry limits.",
+        "question": "What was Q3 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "AMB-003",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #3: added WAL mode and retry limits.",
+        "question": "What was Q4 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "AMB-004",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #4: added WAL mode and retry limits.",
+        "question": "What was Q1 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "AMB-005",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #5: added WAL mode and retry limits.",
+        "question": "What was Q2 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "AMB-006",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #6: added WAL mode and retry limits.",
+        "question": "What was Q3 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "AMB-007",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #7: added WAL mode and retry limits.",
+        "question": "What was Q4 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "AMB-008",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #8: added WAL mode and retry limits.",
+        "question": "What was Q1 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "AMB-009",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #9: added WAL mode and retry limits.",
+        "question": "What was Q2 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "AMB-010",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #10: added WAL mode and retry limits.",
+        "question": "What was Q3 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "AMB-011",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #11: added WAL mode and retry limits.",
+        "question": "What was Q4 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "AMB-012",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #12: added WAL mode and retry limits.",
+        "question": "What was Q1 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    },
+    {
+      "id": "AMB-013",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #13: added WAL mode and retry limits.",
+        "question": "What was Q2 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "AMB-014",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #14: added WAL mode and retry limits.",
+        "question": "What was Q3 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "test"
+    },
+    {
+      "id": "AMB-015",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #15: added WAL mode and retry limits.",
+        "question": "What was Q4 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "AMB-016",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #16: added WAL mode and retry limits.",
+        "question": "What was Q1 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "AMB-017",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #17: added WAL mode and retry limits.",
+        "question": "What was Q2 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "AMB-018",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #18: added WAL mode and retry limits.",
+        "question": "What was Q3 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "AMB-019",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #19: added WAL mode and retry limits.",
+        "question": "What was Q4 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "dev"
+    },
+    {
+      "id": "AMB-020",
+      "category": "ambiguous_handling",
+      "input": {
+        "context": "Release note #20: added WAL mode and retry limits.",
+        "question": "What was Q1 revenue margin?"
+      },
+      "expected_output": "INSUFFICIENT_CONTEXT",
+      "criteria": {
+        "evaluators": [
+          "substring"
+        ],
+        "substring": "INSUFFICIENT_CONTEXT",
+        "pass_threshold": 0.9
+      },
+      "split": "val"
+    }
+  ]
+}

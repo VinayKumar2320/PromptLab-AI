@@ -23,6 +23,7 @@ SECRET_PATTERNS: list[re.Pattern[str]] = [
     re.compile(r"xai-[A-Za-z0-9_\-]{16,}"),
     re.compile(r"hf_[A-Za-z0-9]{16,}"),
     re.compile(r"Bearer\s+[A-Za-z0-9._\-+/=]{16,}", re.IGNORECASE),
+    re.compile(r"x-(?:goog-)?api-key\s*[:=]\s*['\"]?[A-Za-z0-9_\-]{12,}['\"]?", re.IGNORECASE),
     re.compile(r"api[_-]?key\s*[:=]\s*['\"]?([A-Za-z0-9_\-]{12,})['\"]?", re.IGNORECASE),
 ]
 

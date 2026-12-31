@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import time
 from typing import Any
 
@@ -18,6 +19,8 @@ from backend.app.providers.base import (
     ModelMetadata,
     ProviderRequest,
     ProviderResponse,
+    is_reasoning_model,
+    resolve_effective_max_tokens,
 )
 
 # Reference metadata catalog — clearly tagged discovery_source="catalog_reference".
@@ -97,7 +100,8 @@ async def _post_with_retry(
     last_exc: Exception | None = None
     for attempt in range(max_retries + 1):
         try:
-            async with httpx.AsyncClient(timeout=timeout_seconds) as client:
+            # Disable HTTP redirects to prevent SSRF bypass via 301/302 Location headers
+            async with httpx.AsyncClient(timeout=timeout_seconds, follow_redirects=False) as client:
                 resp = await client.post(url, headers=headers, json=payload)
             if resp.status_code in {429, 500, 502, 503, 504} and attempt < max_retries:
                 await asyncio.sleep(0.4 * (2 ** attempt))
@@ -214,8 +218,9 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
             "messages": messages,
             "temperature": req.temperature,
             "top_p": req.top_p,
-            "max_tokens": req.max_tokens,
+            "max_tokens": resolve_effective_max_tokens(self.provider_id, req.model, req.max_tokens),
         }
+        token_budget = payload["max_tokens"]
         if req.seed is not None:
             payload["seed"] = req.seed
         if req.json_schema:
@@ -239,14 +244,24 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
                     status="error",
                     latency_ms=elapsed,
                     retry_count=retries,
+                    failure_category="provider_error",
+                    token_budget_used=token_budget,
                     error_message=redact_secrets(f"HTTP {resp.status_code}: {resp.text[:300]}"),
                 )
             data = resp.json()
-            text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+            choice = data.get("choices", [{}])[0]
+            text = (choice.get("message", {}).get("content") or "").strip()
+            finish_reason = choice.get("finish_reason")
             usage = data.get("usage") or {}
             in_tok = int(usage.get("prompt_tokens") or estimate_tokens(req.prompt))
             out_tok = int(usage.get("completion_tokens") or estimate_tokens(text))
+            reason_tok = int((usage.get("completion_tokens_details") or {}).get("reasoning_tokens") or 0)
             tok_prov = "measured" if usage else "estimated"
+            fail_cat = None
+            if not text:
+                fail_cat = "truncated" if finish_reason == "length" else "empty_response"
+            elif finish_reason == "length":
+                fail_cat = "truncated"
             return ProviderResponse(
                 provider=self.provider_id,
                 model=req.model,
@@ -254,17 +269,33 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
                 status="completed",
                 input_tokens=in_tok,
                 output_tokens=out_tok,
+                reasoning_tokens=reason_tok,
                 total_tokens=in_tok + out_tok,
                 ttft_ms=None,
                 latency_ms=elapsed,
                 estimated_cost_usd=estimate_cost_usd(self.provider_id, req.model, in_tok, out_tok),
                 retry_count=retries,
+                finish_reason=finish_reason,
+                failure_category=fail_cat,
+                token_budget_used=token_budget,
                 metric_provenance={
                     "response": "live_inference",
                     "tokens": tok_prov,
                     "latency": "measured",
                     "cost": "estimated",
                 },
+            )
+        except httpx.TimeoutException as exc:
+            elapsed = round((time.perf_counter() - t0) * 1000, 2)
+            return ProviderResponse(
+                provider=self.provider_id,
+                model=req.model,
+                output="",
+                status="error",
+                latency_ms=elapsed,
+                failure_category="timeout",
+                token_budget_used=token_budget,
+                error_message=redact_secrets(str(exc)),
             )
         except Exception as exc:
             elapsed = round((time.perf_counter() - t0) * 1000, 2)
@@ -274,6 +305,8 @@ class OpenAICompatibleAdapter(BaseProviderAdapter):
                 output="",
                 status="error",
                 latency_ms=elapsed,
+                failure_category="provider_error",
+                token_budget_used=token_budget,
                 error_message=redact_secrets(str(exc)),
             )
 
@@ -394,55 +427,102 @@ class GeminiAdapter(BaseProviderAdapter):
         if not req.api_key:
             return ProviderResponse(
                 provider=self.provider_id, model=req.model, output="", status="error",
+                failure_category="provider_error",
                 error_message="API key required for Google Gemini.",
             )
         base = validate_external_url(req.base_url or self.default_base_url)
-        payload: dict[str, Any] = {
-            "contents": [{"parts": [{"text": req.prompt}]}],
-            "generationConfig": {
-                "temperature": req.temperature,
-                "topP": req.top_p,
-                "maxOutputTokens": req.max_tokens,
-            },
-        }
-        if req.system_prompt.strip():
-            payload["systemInstruction"] = {"parts": [{"text": req.system_prompt.strip()}]}
-        if req.json_schema:
-            payload["generationConfig"]["responseMimeType"] = "application/json"
+        token_budget = resolve_effective_max_tokens(self.provider_id, req.model, req.max_tokens)
         # Pass API key via header instead of URL query parameter
         headers = {"Content-Type": "application/json", "x-goog-api-key": req.api_key}
         t0 = time.perf_counter()
-        try:
-            resp, retries = await _post_with_retry(
-                f"{base}/models/{req.model}:generateContent", headers, payload, req.timeout_seconds
-            )
-            elapsed = round((time.perf_counter() - t0) * 1000, 2)
-            if resp.status_code >= 400:
+        total_retries = 0
+
+        # Max 2 attempts: 2nd attempt ONLY triggers on recoverable MAX_TOKENS truncation/empty output
+        max_budget_attempts = 2 if req.adaptive_retry_on_truncation else 1
+        current_budget = token_budget
+        last_resp: ProviderResponse | None = None
+
+        for b_attempt in range(max_budget_attempts):
+            payload: dict[str, Any] = {
+                "contents": [{"parts": [{"text": req.prompt}]}],
+                "generationConfig": {
+                    "temperature": req.temperature,
+                    "topP": req.top_p,
+                    "maxOutputTokens": current_budget,
+                },
+            }
+            if req.system_prompt.strip():
+                payload["systemInstruction"] = {"parts": [{"text": req.system_prompt.strip()}]}
+            if req.json_schema:
+                payload["generationConfig"]["responseMimeType"] = "application/json"
+
+            try:
+                resp, retries = await _post_with_retry(
+                    f"{base}/models/{req.model}:generateContent", headers, payload, req.timeout_seconds
+                )
+                total_retries += retries
+                elapsed = round((time.perf_counter() - t0) * 1000, 2)
+                if resp.status_code >= 400:
+                    return ProviderResponse(
+                        provider=self.provider_id, model=req.model, output="", status="error",
+                        latency_ms=elapsed, retry_count=total_retries,
+                        failure_category="provider_error",
+                        token_budget_used=current_budget,
+                        error_message=redact_secrets(f"HTTP {resp.status_code}: {resp.text[:300]}"),
+                    )
+                data = resp.json()
+                cand = data.get("candidates", [{}])[0]
+                parts = cand.get("content", {}).get("parts", [])
+                text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+                finish_reason = cand.get("finishReason")
+                usage = data.get("usageMetadata") or {}
+                in_tok = int(usage.get("promptTokenCount") or estimate_tokens(req.prompt))
+                out_tok = int(usage.get("candidatesTokenCount") or estimate_tokens(text))
+                reason_tok = int(usage.get("thoughtsTokenCount") or 0)
+
+                fail_cat = None
+                if not text:
+                    fail_cat = "truncated" if finish_reason == "MAX_TOKENS" else "empty_response"
+                elif finish_reason == "MAX_TOKENS":
+                    fail_cat = "truncated"
+
+                last_resp = ProviderResponse(
+                    provider=self.provider_id, model=req.model, output=text, status="completed",
+                    input_tokens=in_tok, output_tokens=out_tok, reasoning_tokens=reason_tok,
+                    total_tokens=in_tok + out_tok + reason_tok,
+                    latency_ms=elapsed,
+                    estimated_cost_usd=estimate_cost_usd(self.provider_id, req.model, in_tok, out_tok + reason_tok),
+                    retry_count=total_retries,
+                    finish_reason=finish_reason,
+                    failure_category=fail_cat,
+                    token_budget_used=current_budget,
+                    metric_provenance={"response": "live_inference", "tokens": "measured" if usage else "estimated", "latency": "measured", "cost": "estimated"},
+                )
+                # Bounded adaptive retry ONLY for recoverable token-budget truncation/empty output
+                if fail_cat in {"truncated", "empty_response"} and b_attempt + 1 < max_budget_attempts and current_budget < 2048:
+                    current_budget = min(2048, max(current_budget * 2, 512))
+                    total_retries += 1
+                    continue
+                return last_resp
+            except httpx.TimeoutException as exc:
                 return ProviderResponse(
                     provider=self.provider_id, model=req.model, output="", status="error",
-                    latency_ms=elapsed, retry_count=retries,
-                    error_message=redact_secrets(f"HTTP {resp.status_code}: {resp.text[:300]}"),
+                    latency_ms=round((time.perf_counter() - t0) * 1000, 2),
+                    retry_count=total_retries,
+                    failure_category="timeout",
+                    token_budget_used=current_budget,
+                    error_message=redact_secrets(str(exc)),
                 )
-            data = resp.json()
-            parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-            text = "".join(p.get("text", "") for p in parts)
-            usage = data.get("usageMetadata") or {}
-            in_tok = int(usage.get("promptTokenCount") or estimate_tokens(req.prompt))
-            out_tok = int(usage.get("candidatesTokenCount") or estimate_tokens(text))
-            return ProviderResponse(
-                provider=self.provider_id, model=req.model, output=text, status="completed",
-                input_tokens=in_tok, output_tokens=out_tok, total_tokens=in_tok + out_tok,
-                latency_ms=elapsed,
-                estimated_cost_usd=estimate_cost_usd(self.provider_id, req.model, in_tok, out_tok),
-                retry_count=retries,
-                metric_provenance={"response": "live_inference", "tokens": "measured" if usage else "estimated", "latency": "measured", "cost": "estimated"},
-            )
-        except Exception as exc:
-            return ProviderResponse(
-                provider=self.provider_id, model=req.model, output="", status="error",
-                latency_ms=round((time.perf_counter() - t0) * 1000, 2),
-                error_message=redact_secrets(str(exc)),
-            )
+            except Exception as exc:
+                return ProviderResponse(
+                    provider=self.provider_id, model=req.model, output="", status="error",
+                    latency_ms=round((time.perf_counter() - t0) * 1000, 2),
+                    retry_count=total_retries,
+                    failure_category="provider_error",
+                    token_budget_used=current_budget,
+                    error_message=redact_secrets(str(exc)),
+                )
+        return last_resp or ProviderResponse(provider=self.provider_id, model=req.model, output="", status="error", failure_category="provider_error")
 
     async def list_models(self, api_key: str | None = None, base_url: str | None = None) -> list[ModelMetadata]:
         if not api_key:
@@ -537,6 +617,7 @@ class OllamaAdapter(BaseProviderAdapter):
                 error_message="Local Ollama is disabled in this hosted deployment. Run PromptLab AI locally to use Ollama.",
             )
         base = validate_external_url(req.base_url or settings.ollama_base_url, allow_ollama_local=True)
+        token_budget = resolve_effective_max_tokens(self.provider_id, req.model, req.max_tokens)
         payload: dict[str, Any] = {
             "model": req.model,
             "prompt": req.prompt,
@@ -545,9 +626,11 @@ class OllamaAdapter(BaseProviderAdapter):
             "options": {
                 "temperature": req.temperature,
                 "top_p": req.top_p,
-                "num_predict": req.max_tokens,
+                "num_predict": token_budget,
             },
         }
+        if req.disable_thinking and is_reasoning_model(self.provider_id, req.model):
+            payload["think"] = False
         if req.system_prompt.strip():
             payload["system"] = req.system_prompt.strip()
         if req.json_schema:
@@ -563,22 +646,47 @@ class OllamaAdapter(BaseProviderAdapter):
                 return ProviderResponse(
                     provider=self.provider_id, model=req.model, output="", status="error",
                     latency_ms=elapsed, retry_count=retries,
+                    failure_category="provider_error",
+                    token_budget_used=token_budget,
                     error_message=redact_secrets(f"Ollama HTTP {resp.status_code}: {resp.text[:300]}"),
                 )
             data = resp.json()
-            text = data.get("response", "")
+            raw_text = data.get("response", "")
+            think_blocks = re.findall(r"<think>(.*?)</think>", raw_text, flags=re.DOTALL)
+            reason_tok = sum(estimate_tokens(b) for b in think_blocks)
+            clean_text = re.sub(r"<think>.*?</think>", "", raw_text, flags=re.DOTALL).strip()
+            done_reason = data.get("done_reason")
             in_tok = int(data.get("prompt_eval_count") or estimate_tokens(req.prompt))
-            out_tok = int(data.get("eval_count") or estimate_tokens(text))
+            out_tok = int(data.get("eval_count") or estimate_tokens(raw_text))
+            fail_cat = None
+            if not clean_text:
+                fail_cat = "truncated" if done_reason == "length" else "empty_response"
+            elif done_reason == "length":
+                fail_cat = "truncated"
             return ProviderResponse(
-                provider=self.provider_id, model=req.model, output=text, status="completed",
-                input_tokens=in_tok, output_tokens=out_tok, total_tokens=in_tok + out_tok,
+                provider=self.provider_id, model=req.model, output=clean_text, status="completed",
+                input_tokens=in_tok, output_tokens=out_tok, reasoning_tokens=reason_tok,
+                total_tokens=in_tok + out_tok,
                 latency_ms=elapsed, estimated_cost_usd=0.0, retry_count=retries,
+                finish_reason=done_reason,
+                failure_category=fail_cat,
+                token_budget_used=token_budget,
                 metric_provenance={"response": "local_ollama_inference", "tokens": "measured", "latency": "measured", "cost": "zero_local"},
+            )
+        except httpx.TimeoutException as exc:
+            return ProviderResponse(
+                provider=self.provider_id, model=req.model, output="", status="error",
+                latency_ms=round((time.perf_counter() - t0) * 1000, 2),
+                failure_category="timeout",
+                token_budget_used=token_budget,
+                error_message=f"Local Ollama timeout at {base}: {redact_secrets(str(exc))}",
             )
         except Exception as exc:
             return ProviderResponse(
                 provider=self.provider_id, model=req.model, output="", status="error",
                 latency_ms=round((time.perf_counter() - t0) * 1000, 2),
+                failure_category="provider_error",
+                token_budget_used=token_budget,
                 error_message=f"Could not reach local Ollama at {base}: {redact_secrets(str(exc))}",
             )
 
