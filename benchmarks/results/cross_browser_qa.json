@@ -1,0 +1,29 @@
+[
+  {
+    "browser": "chromium",
+    "passed": true,
+    "landing_load_ms": 7108.0,
+    "has_mode_selector": true,
+    "console_errors": [],
+    "page_errors": [],
+    "bad_requests": []
+  },
+  {
+    "browser": "firefox",
+    "passed": true,
+    "landing_load_ms": 3639.6,
+    "has_mode_selector": true,
+    "console_errors": [],
+    "page_errors": [],
+    "bad_requests": []
+  },
+  {
+    "browser": "webkit",
+    "passed": true,
+    "landing_load_ms": 4554.9,
+    "has_mode_selector": true,
+    "console_errors": [],
+    "page_errors": [],
+    "bad_requests": []
+  }
+]
