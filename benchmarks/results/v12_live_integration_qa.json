@@ -1,0 +1,39 @@
+[
+  {
+    "browser": "chromium",
+    "scenario": "connected_render",
+    "connected_ms": 3362.1,
+    "default_mode": "instant_demo",
+    "ollama_hidden_in_public": true,
+    "console_errors": [],
+    "page_errors": [],
+    "passed": true
+  },
+  {
+    "browser": "firefox",
+    "scenario": "connected_render",
+    "connected_ms": 2990.2,
+    "default_mode": "instant_demo",
+    "ollama_hidden_in_public": true,
+    "console_errors": [],
+    "page_errors": [],
+    "passed": true
+  },
+  {
+    "browser": "webkit",
+    "scenario": "connected_render",
+    "connected_ms": 2308.1,
+    "default_mode": "instant_demo",
+    "ollama_hidden_in_public": true,
+    "console_errors": [],
+    "page_errors": [],
+    "passed": true
+  },
+  {
+    "browser": "chromium",
+    "scenario": "backend_unavailable_fallback",
+    "page_errors": [],
+    "standalone_analysis_worked": true,
+    "passed": true
+  }
+]
